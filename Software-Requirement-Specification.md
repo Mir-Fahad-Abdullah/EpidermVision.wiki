@@ -51,22 +51,6 @@ We gathered a large diverse dataset consisting a variety of skin disease images 
 5. Image quality: High-resolution images with clear details are crucial for accurate analysis. Poor-quality images can lead to misdiagnosis and reduce the effectiveness of the model. The dimensions of the dataset’s skin disease images are 1024 x 680.
 6. Balance: It is balanced dataset with an equal or proportionate representation of various skin conditions helps in preventing bias towards more prevalent conditions.
 
-
-## SCHEMATIC DIAGRAM
-
-![image](https://github.com/Mir-Fahad-Abdullah/EpidermVision/assets/154448101/2f0ff157-0152-4389-81cb-d07481240540)
-
-
-## Model Architecture Diagram
-
-![download](https://github.com/Mir-Fahad-Abdullah/EpidermVision/assets/154448101/1eccd565-0034-4e19-8e88-f9836824e299)
-
-
-## Model evaluation 
-
-
-![image](https://github.com/Mir-Fahad-Abdullah/EpidermVision/assets/154448101/672ed99c-662c-4d3b-8c29-6130b812c1a3)
-
 ## PROCESS OF WORK
 1. Data Collection:
 We will gather a diverse dataset of skin images for this project from reputable and trusted sources.
