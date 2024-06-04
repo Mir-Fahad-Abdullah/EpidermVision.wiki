@@ -51,6 +51,128 @@ We gathered a large diverse dataset consisting a variety of skin disease images 
 5. Image quality: High-resolution images with clear details are crucial for accurate analysis. Poor-quality images can lead to misdiagnosis and reduce the effectiveness of the model. The dimensions of the dataset’s skin disease images are 1024 x 680.
 6. Balance: It is balanced dataset with an equal or proportionate representation of various skin conditions helps in preventing bias towards more prevalent conditions.
 
+## METHODOLOGY
+### Data Collection and Preparation:
+Firstly, we collected out dataset for the project from Kaggle from authentic source. After that we used Google Colab as our project platform. Uploaded data to Google Drive and connected to our model. Google Drive was mounted in Google Colab to access the skin disease dataset. The dataset was organized into training, validation, and testing directories.
+
+## Data Preprocessing:
+We used various preprocessing methods and data augmentations:
+• Rescaling: Pixel values are normalized between 0 and 1 to ensure uniformity in data representation and facilitate convergence during training.
+• Rotation: Images are randomly rotated within a range of 20 degrees to increase the diversity of training data and improve model robustness to orientation variations.
+• Width and Height Shift: Randomly shifting the width and height of images by up to 10% helps introduce spatial transformations, enhancing the model's ability to generalize to different image sizes.
+• Shear: Applying shear transformations with a range of 0.2 introduces geometric distortions, mimicking real-world variations in skin disease images.
+• Zoom: Randomly zooming in or out of images by up to 20% adds scale variations, enabling the model to learn features at different levels of granularity.
+• Horizontal Flip: Flipping images horizontally introduces mirror-image variations, augmenting the dataset and improving the model's ability to generalize to horizontally mirrored skin disease images.
+
+## Model Architecture:
+• **Base Model:** 
+
+The EfficientNetB0 model, pre-trained on the ImageNet dataset, serves as the starting point for feature extraction. In other models like DenseNet121, ResNet50, Custom CNN Model, MobileNetV2, MobileNetV3, Vgg19 also serves the same purpose in their respective models.
+Leveraging a pre-trained model allows the network to capture generic features from images, which can then be fine-tuned for the specific task of skin disease classification. EfficientNetB0 is chosen for its balance between model complexity and efficiency, making it suitable for transfer learning tasks with limited computational resources.
+
+• **Global Average Pooling 2D:**
+
+GlobalAveragePooling2D layer is added to reduce the spatial dimensions of the feature maps and aggregate them into a single vector for each channel.
+This pooling operation helps reduce the number of parameters in the model and provides a more compact representation of the extracted features, making the model less sensitive to spatial translations and improving computational efficiency.
+
+• Dropout (0.5):
+
+Dropout layer with a dropout rate of 0.5 is added to randomly deactivate 50% of the neurons during training.
+Dropout is a regularization technique that helps prevent overfitting by randomly dropping out neurons, forcing the network to learn more robust features. Increasing the dropout rate to 0.5 introduces more regularization, reducing the likelihood of overfitting and improving generalization performance.
+
+• Dense (1024) Layer:
+
+Dense layer with 1024 neurons is added for feature transformation.
+This fully connected layer performs feature transformation, mapping the extracted features to a higher-dimensional space to capture more complex patterns in the data.
+• Batch Normalization:
+
+Batch-Normalization layer is added to normalize the activations of the previous layer.
+Batch normalization helps stabilize and accelerate the training process by normalizing the activations of each layer, reducing internal covariate shift. This improves the convergence speed and stability of the training process.
+
+• Leaky ReLU Activation:
+
+LeakyReLU activation function is applied to introduce non-linearity to the model.
+Leaky ReLU allows a small, non-zero gradient when the input is negative, which helps prevent dead neurons and enables the network to learn more effectively, especially in the presence of large negative inputs.
+
+• Additional Dropout and Dense Layers:
+
+Another Dropout layer with a dropout rate of 0.5 and a Dense layer with 512 neurons are added for further regularization and feature transformation.
+Adding another Dropout layer and Dense layer provides additional regularization and capacity to the model, allowing it to capture more complex patterns and reducing the risk of overfitting.
+
+• Output Dense Layer (8 classes, Softmax Activation):
+
+Dense layer with 8 neurons and softmax activation function is added as the output layer for multi-class classification.
+This final layer maps the features to the output space of 8 classes corresponding to different 8 skin diseases. Softmax activation function ensures that the output probabilities sum up to 1, enabling the model to predict the probability distribution over the classes.
+
+
+By combining these layers in the Sequential model, the custom architecture aims to effectively extract features from skin disease images, regularize the training process, and make accurate predictions for multi-class classification.
+
+All other models we trained like DenseNet121, ResNet50, Custom CNN Model, MobileNetV2, MobileNetV3, Vgg19 also got the similar custom models but the base model will be changed based on the implemented pre-trained model for training.
+
+**Training and Evaluation:**
+
+The model is compiled with categorical cross-entropy loss and Adam optimizer. Training is conducted using the training and validation data generators with early stopping and learning rate scheduling callbacks.
+Model performance is evaluated using test data, and metrics such as accuracy, loss, classification report, confusion matrix, and correlation heatmap are generated.
+Training and validation accuracy and loss plots are visualized to assess model performance over epochs.
+
+## MODEL EVALUATION
+
+**Performance enhancement techniques used:**
+
+Several performance enhancers were utilized to improve the effectiveness and efficiency of the skin disease classification model. These performance enhancers include:
+• **Data Augmentation:**
+
+Data augmentation techniques were applied during the preprocessing stage to artificially increase the diversity of the training dataset. Techniques such as rotation, width and height shifting, shear, zooming, and horizontal flipping were employed.
+
+• **Transfer Learning:**
+
+The EfficientNetB0 architecture, pre-trained on the ImageNet dataset, was used as the base model for feature extraction. Various other transfer learning like DenseNet121, ResNet50, Custom CNN Model, MobileNetV2, MobileNetV3, Vgg19 were also used.
+
+• **Early Stopping and Learning Rate Scheduling:**
+
+Early stopping and learning rate scheduling callbacks were employed during model training to prevent overfitting and optimize the learning process.
+
+• **Batch Normalization and Dropout:**
+
+Batch normalization and dropout layers were incorporated into the custom model architecture to improve training stability and prevent overfitting.
+
+By incorporating these performance enhancers into the methodology, the skin disease classification model benefits from improved robustness, faster convergence, better generalization, and enhanced training stability, ultimately leading to higher classification accuracy and more reliable predictions.
+
+## FUTURE SCOPE
+Our project, skin disease classification using various pre-trained model and transfer learning presents several avenues for future exploration and enhancement. Here are some potential future scopes for the project:
+
+• **Dataset Expansion:**
+
+One of the key aspects for improving model performance is to increase the size and diversity of the dataset. Collecting more labeled images of various skin diseases from different sources can help the model learn a wider range of features and improve its generalization capability.
+
+• **Fine-tuning Hyperparameters:**
+
+Experimenting with different hyperparameters such as learning rates, dropout rates, batch sizes, and optimizer configurations can help fine-tune the model for better performance. Grid search or random search techniques can be employed to systematically explore the hyperparameter space.
+
+• **Advanced Data Augmentation:**
+
+More sophisticated data augmentation techniques can be explored to generate synthetic data that closely resembles real-world variations in skin disease images. Techniques such as generative adversarial networks (GANs) or style transfer can be employed to generate diverse and realistic images.
+
+• **Model Interpretability:**
+
+Enhancing the interpretability of the model can provide valuable insights into its decision-making process. Techniques such as class activation maps (CAM), gradient-weighted class activation mapping (Grad-CAM), or occlusion sensitivity analysis can be applied to visualize which parts of the image are most influential for classification.
+
+
+• **Deployment in Clinical Settings:**
+
+Validating the model in real-world clinical settings and integrating it into healthcare systems can have a significant impact on patient care. Collaborating with healthcare professionals to deploy the model in telemedicine platforms or dermatology clinics can streamline the diagnosis process and provide timely treatment recommendations.
+
+• **Continuous Monitoring and Updating:**
+
+Skin diseases evolve over time, and new types of diseases may emerge. Therefore, it's crucial to continuously monitor the model's performance and update it with new data and knowledge. Implementing a feedback loop where the model learns from its mistakes and adapts to new information can help ensure its long-term effectiveness.
+
+• **Multimodal Approaches:**
+
+Integrating additional modalities such as clinical metadata, patient history, or genetic information with the image-based classification model can provide a more comprehensive understanding of skin diseases. Developing multimodal models that leverage diverse data sources can enhance diagnostic accuracy and personalized treatment recommendations.
+
+By exploring these future scopes, the skin disease classification project can evolve into a more robust and impactful tool for dermatologists, healthcare providers, and patients, ultimately contributing to improved diagnosis, treatment, and management of skin diseases.
+
+
 ## PROCESS OF WORK
 1. Data Collection:
 We will gather a diverse dataset of skin images for this project from reputable and trusted sources.
